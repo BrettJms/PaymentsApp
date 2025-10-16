@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debt Repayment Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Input Form -->
+        <div class="card" id="inputCard">
+            <h1>💰 Debt Repayment Calculator</h1>
+            <p class="subtitle">Plan your path to financial freedom</p>
+
+            <div class="input-group">
+                <label for="totalDebt">Total Amount Owed (R)</label>
+                <input type="number" id="totalDebt" placeholder="e.g. 9300" min="0" step="0.01">
+                <div class="error" id="debtError">Please enter a valid amount</div>
+            </div>
+
+            <div class="input-group">
+                <label for="weeklyPayment">Weekly Payment (R)</label>
+                <input type="number" id="weeklyPayment" placeholder="e.g. 700" min="0" step="0.01">
+                <div class="error" id="paymentError">Please enter a valid payment amount</div>
+            </div>
+
+            <button id="generateBtn">Generate Payment Plan</button>
+        </div>
+
+        <!-- Results -->
+        <div class="results" id="results">
+            <div class="card">
+                <h1>📊 Your Payment Plan</h1>
+                <p class="subtitle">Every Tuesday</p>
+
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <div class="summary-label">Total Owed</div>
+                        <div class="summary-value" id="summaryDebt">R0</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">Weekly Payment</div>
+                        <div class="summary-value" id="summaryPayment">R0</div>
+                    </div>
+                    <div class="summary-item full-width">
+                        <div class="summary-label">Completion Date</div>
+                        <div class="summary-value" id="summaryDate">-</div>
+                        <div class="summary-subtext" id="summaryDuration">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h1>📅 Payment Schedule</h1>
+
+                <div class="schedule-header">
+                    <div>Week</div>
+                    <div>Date</div>
+                    <div>Amount</div>
+                    <div>Remaining</div>
+                </div>
+
+                <div id="scheduleContainer"></div>
+
+                <button class="back-button" id="backBtn">Calculate Again</button>
+            </div>
+        </div>
+
+        
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
